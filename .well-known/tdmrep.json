@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "policy": {
+    "text_and_data_mining": "reserved",
+    "ai_training": "reserved"
+  },
+  "contact": "contact@monsite.com"
+}
