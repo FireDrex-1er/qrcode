@@ -546,6 +546,21 @@ body{
   height: 100%;
   background-color: var(--fond2);
 }
+h1{
+  position: absolute;
+  top: 0.5%;
+  padding: 0%;
+  margin: 0%;
+  left: 50%;
+  transform: translate(-50%);
+  color: var(--losange-ligneContour);
+
+  font-family: sans-serif;
+  font-weight: 900;
+  font-size: 50px;
+  z-index: 1;
+  width: max-content;
+}
 :root{
     --couleur-principal:#3718c4d3;
     --losange-ligneContour: #fff8;
@@ -553,8 +568,8 @@ body{
     --fond2: #888;
     --losange-titreSize: "25px";
 
-    --losange-angleHaut:0%;
-    --losange-angleDroit:0%;
+    --losange-angleHaut:25%;
+    --losange-angleDroit:2%;
     --losange-angleBas:8.3%;
     --losange-angleGauche:50%;
 }
