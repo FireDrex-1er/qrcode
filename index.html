@@ -1,86 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OBJECTIF | Timothé</title>
-    <meta name="description" content="Suivez mon temps de travail, sport, spirituel et loisirs pour optimiser chaque journée efficacement.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="https://i.postimg.cc/CKndb61Q/favicon-objectif-TIM.png" type="image/x-icon">
-    <script defer src="app.js"></script>
-
-    <link rel="canonical" href="https://sporto-v6.netlify.app/" />
-    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://monsite.com/">
-    <meta property="og:title" content="Suivi de mon temps quotidien">
-    <meta property="og:description" content="Suivez mon temps de travail, sport, spirituel et loisirs.">
-    <meta property="og:image" content="https://monsite.com/image-preview.jpg">
-    
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://monsite.com/">
-    <meta name="twitter:title" content="Suivi de mon temps quotidien">
-    <meta name="twitter:description" content="Suivez mon temps de travail, sport, spirituel et loisirs.">
-    <meta name="twitter:image" content="https://monsite.com/image-preview.jpg">
-    <!-- robots -->
-    <meta name="robots" content="noai, notdm">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ma PWA</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.json">
+    <script>
+        window.addEventListener('load',()=>{
+            if ("serviceWorker" in navigator){
+                navigator.serviceWorker.register('./sw.js')
+            }
+            
+        })
+    </script>
 </head>
 <body>
-    <h1>Compétence</h1>
-    <div id="losange">
-        <div id="côté_1"></div>
-        <div id="côté_2"></div>
-        <div id="côté_3"></div>
-        <div id="côté_4"></div>
-        <div id="travail_loisir"></div>
-        <div id="loisir_sport"></div>
-        <div id="sport_spirituel"></div>
-        <div id="spirituel_travail"></div>
-        <div id="limite_1"></div>
-        <div id="limite_2"></div>
-        <div id="ligne_bas_droit">
-            <div id="ligne_1"></div>
-            <div id="ligne_2"></div>
-            <div id="ligne_3"></div>
-            <div id="ligne_4"></div>
-            <div id="ligne_5"></div>
-            <div id="ligne_6"></div>
-        </div>
-        <div id="ligne_bas_gauche">
-            <div id="ligne_1"></div>
-            <div id="ligne_2"></div>
-            <div id="ligne_3"></div>
-            <div id="ligne_4"></div>
-            <div id="ligne_5"></div>
-            <div id="ligne_6"></div>
-        </div>
-        <div id="ligne_haut_gauche">
-            <div id="ligne_1"></div>
-            <div id="ligne_2"></div>
-            <div id="ligne_3"></div>
-            <div id="ligne_4"></div>
-            <div id="ligne_5"></div>
-            <div id="ligne_6"></div>
-        </div>
-        <div id="ligne_haut_droit">
-            <div id="ligne_1"></div>
-            <div id="ligne_2"></div>
-            <div id="ligne_3"></div>
-            <div id="ligne_4"></div>
-            <div id="ligne_5"></div>
-            <div id="ligne_6"></div>
-        </div>
-        <div id="titre">
-            <div id="titre_1">TRA</div>
-            <div id="titre_2">LOI</div>
-            <div id="titre_3">SPO</div>
-            <div id="titre_4">SPI</div>
-        </div>
-    </div>
-    <div id="flèche">
-        🠖
-    </div>
-    <div id="contenue"></div>
+    <h1>mes règle</h1>
+    <section>
+        <h2>
+            REGLE 1
+        </h2>
+        <p>
+            quand tu va faire une action ou parler<br>pose toi quelque minute et réfléchi
+        </p>
+    </section>
+    <section>
+        <h2>
+            REGLE 2
+        </h2>
+        <p>
+            Regardez la 2,3,4,5eme conséquence des hypothèse et ne pas s'arrêter à la 1er,<br>
+            et quelle sera la conséquence demain dans une semaine dans un mois dans un ans
+        </p>
+    </section>
 </body>
 </html>
