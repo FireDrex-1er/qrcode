@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Content-Signal: ai=no, tdm=no
