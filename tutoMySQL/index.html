@@ -25,46 +25,5 @@
             <button onclick="checkbox();"></button>
         </div>
     </main>
-    <script>
-        let func_checkbox = 0;
-        
-        function checkbox() {
-            if (func_checkbox == 0) {
-                const style = document.createElement('style');
-                style.textContent = `
-                    main > div > button::after {
-                        position: absolute;
-                        top: 0%;
-                        left: 0%;
-                        width: 100%;
-                        height: 100%;
-                        text-align: center;
-                        align-content: center;
-                        content: 'V';
-                    }
-                `;
-                
-                document.head.appendChild(style);
-                func_checkbox = 1;
-            }else{
-                const style = document.createElement('style');
-                style.textContent = `
-                    main > div > button::after {
-                        position: absolute;
-                        top: 0%;
-                        left: 0%;
-                        width: 100%;
-                        height: 100%;
-                        text-align: center;
-                        align-content: center;
-                        content: 'X';
-                    }
-                `;
-                
-                document.head.appendChild(style);
-                func_checkbox = 0;
-            }
-        };
-    </script>
 </body>
 </html>
