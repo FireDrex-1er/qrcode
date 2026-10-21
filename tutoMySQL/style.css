@@ -4,27 +4,57 @@ body{
     left: 0%;
     width: 100%;
     height: 100%;
+    background-color: #111;
+}*{
     padding: 0%;
     margin: 0%;
-    background-color: #8b733f;
 }
-
 h1{
-    text-align: center;
-    font: 900 40px/1 sans-serif;
-}
-
-body > section{
-    position: relative;
-    width: 90%;
-    left: 50%;
-    transform: translate(-50%);
-    background-color:#8b613f;
-    text-align: center;
-    padding: 1%;
     margin: 1% 0%;
-}section > h2{
-    font: 700 30px/1 sans-serif;
-}section > p{
-    font: 600 1.1rem/1 serif;
+    color: #864429;
+    text-align: center;
+    font: 900 calc(25px + 2vw)/1 sans-serif;
+}
+main > div{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background-color: #47281c;
+    width: calc(150px + 10vw);
+    height: calc(200px + 10vh);
+    border-radius: calc(10px + 1vw);
+}
+p{
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: max-content;
+    color: #866529;
+    text-align: center;
+    font: 900 20px/1 sans-serif;
+}main > div > button{
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: calc(15px + 2vw);
+    height: calc(15px + 2vw);
+    background-color: #866529dd;
+    border: 0px;
+    box-shadow: -5px -5px 10px #a17b33, 5px 5px 10px #352913;
+    font: 900 20px/1 sans-serif;
+    cursor: pointer;
+}main > div > button:hover{
+    box-shadow: inset -5px -5px 10px #a17b33, inset 5px 5px 10px #352913;
+}main > div > button::after{
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    align-content: center;
+    content: 'X';
 }
