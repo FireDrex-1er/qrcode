@@ -1,11 +1,342 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="https://i.postimg.cc/SRkv2yyP/qrcode.png" type="image/x-icon">
+  <title>QRCode</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #315efb;
+      --accent-dark: #2449d8;
+      --surface: #ffffff;
+      --bg: #f3f6fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top left, #e8efff, transparent 38%), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .app {
+      width: min(100%, 980px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: 0 18px 50px rgba(30, 50, 90, .08);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.25rem); letter-spacing: -.04em; }
+    .intro { margin: 0 0 24px; color: var(--muted); line-height: 1.55; }
+    label { display: block; margin: 18px 0 8px; font-weight: 650; font-size: .94rem; }
+    textarea, select, input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    textarea:focus, select:focus, input:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(49,94,251,.12);
+    }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    button {
+      border: 0; border-radius: 12px; padding: 13px 18px;
+      font: inherit; font-weight: 700; cursor: pointer;
+      transition: transform .12s, background .12s, opacity .12s;
+    }
+    button:active { transform: translateY(1px); }
+    .primary { width: 100%; margin-top: 24px; color: white; background: var(--accent); }
+    .primary:hover { background: var(--accent-dark); }
+    .download { width: 100%; margin-top: 18px; color: white; background: #172033; }
+    .download:hover { background: #2a3854; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .file-input {
+      display: block; width: 100%; padding: 10px;
+      border: 1px dashed #cbd5e1; border-radius: 12px;
+      background: #f8fafc; font: inherit;
+    }
+    .secondary {
+      width: 100%; margin-top: 8px; color: #334155;
+      background: #eef2f7; font-size: .9rem;
+    }
+    .slider-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .slider-heading label { margin-bottom: 8px; }
+    .value { color: var(--accent); font-weight: 750; font-size: .92rem; white-space: nowrap; }
+    input[type="range"] {
+      width: 100%; padding: 0; margin: 5px 0 0;
+      border: 0; box-shadow: none; accent-color: var(--accent);
+    }
+    .preview {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; min-height: 480px;
+    }
+    .preview h2 { margin: 0 0 7px; font-size: 1.2rem; }
+    .preview p { margin: 0 0 22px; color: var(--muted); font-size: .9rem; }
+    .qr-frame {
+      position: relative; width: 280px; height: 280px;
+      display: grid; place-items: center; padding: 12px;
+      background: white; border: 1px solid var(--line); border-radius: 16px;
+    }
+    #qrcode {
+      width: 100%; height: 100%; display: grid;
+      place-items: center; overflow: hidden;
+    }
+    #qrcode canvas, #qrcode img {
+      display: block; max-width: 100%; max-height: 100%;
+      height: auto; image-rendering: pixelated;
+    }
+    #logoPreview {
+      display: none; position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 20%; height: 20%; object-fit: contain;
+      padding: 5px; background: #fff; border-radius: 7px;
+      border: 1px solid #e5e7eb; pointer-events: none;
+    }
+    .status { min-height: 1.3em; margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
+    .footnote { margin: 22px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+    @media (max-width: 720px) {
+      body { padding: 16px 12px; }
+      .app { grid-template-columns: 1fr; }
+      .preview { min-height: 360px; }
+      .qr-frame { width: 250px; height: 250px; }
+    }
+    @media (max-width: 420px) { .row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
 </head>
 <body>
-    <a href="./tutoMySQL/index.html">vers site</a>
+  <main class="app">
+    <section class="panel">
+      <h1>Générateur de QR Code</h1>
+
+      <label for="content">Lien ou texte à encoder</label>
+      <textarea id="content" placeholder="https://exemple.com" autocomplete="off" spellcheck="false"></textarea>
+
+      <label for="logo">Image au centre du QR Code (facultatif)</label>
+      <input class="file-input" id="logo" type="file" accept="image/png,image/jpeg,image/webp">
+      <button class="secondary" id="removeLogo" type="button" disabled>Retirer l'image</button>
+
+      <div class="row">
+        <div>
+          <label for="level">Correction d'erreur</label>
+          <select id="level">
+            <option value="L">Sans icône / logo</option>
+            <option value="H" selected>Avec icône / logo</option>
+          </select>
+        </div>
+        <div>
+          <label for="outputSize">Taille du QR Code</label>
+          <select id="outputSize">
+            <option value="240">240 × 240 px</option>
+            <option value="400" selected>400 × 400 px</option>
+            <option value="600">600 × 600 px</option>
+            <option value="900">900 × 900 px</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="slider-heading">
+        <label for="logoSize">Taille de l'image au centre</label>
+        <span class="value" id="sizeValue">20 %</span>
+      </div>
+      <input id="logoSize" type="range" min="10" max="34" value="20" step="1">
+      <button class="primary" id="generate" type="button">Générer le QR Code</button>
+    </section>
+
+    <section class="panel preview">
+      <h2>Aperçu</h2>
+      <p></p>
+      <div class="qr-frame">
+        <div id="qrcode" aria-label="Aperçu du QR Code"></div>
+        <img id="logoPreview" alt="Image au centre du QR Code">
+      </div>
+      <button class="download" id="download" type="button" disabled>Télécharger en PNG</button>
+      <p class="status" id="status" role="status">Prêt à générer.</p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const contentInput = document.getElementById("content");
+    const levelInput = document.getElementById("level");
+    const outputSizeInput = document.getElementById("outputSize");
+    const logoSizeInput = document.getElementById("logoSize");
+    const sizeValue = document.getElementById("sizeValue");
+    const qrContainer = document.getElementById("qrcode");
+    const generateButton = document.getElementById("generate");
+    const downloadButton = document.getElementById("download");
+    const logoInput = document.getElementById("logo");
+    const logoPreview = document.getElementById("logoPreview");
+    const removeLogoButton = document.getElementById("removeLogo");
+    const status = document.getElementById("status");
+
+    let logoImage = null;
+    let generated = false;
+
+    const correctionLevels = { L: 1, M: 0, Q: 3, H: 2 };
+
+    function updateLogoPreviewSize() {
+      const frame = document.querySelector(".qr-frame");
+      const percentage = Number(logoSizeInput.value);
+      logoPreview.style.width = percentage + "%";
+      logoPreview.style.height = percentage + "%";
+      sizeValue.textContent = percentage + " %";
+    }
+
+    function generateQRCode() {
+      const text = contentInput.value.trim();
+      const size = Number(outputSizeInput.value);
+      qrContainer.replaceChildren();
+      generated = false;
+      downloadButton.disabled = true;
+
+      if (!text) {
+        status.textContent = "Écris un texte ou colle un lien pour commencer.";
+        return;
+      }
+      if (typeof QRCode === "undefined") {
+        status.textContent = "Impossible de charger la bibliothèque QR Code. Vérifie ta connexion Internet.";
+        return;
+      }
+
+      try {
+        new QRCode(qrContainer, {
+          text,
+          width: size,
+          height: size,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: correctionLevels[levelInput.value]
+        });
+        generated = true;
+        downloadButton.disabled = false;
+        status.textContent = "QR Code généré. Tu peux le télécharger.";
+      } catch (error) {
+        status.textContent = "Le texte est trop long ou ne peut pas être encodé avec ces paramètres.";
+        console.error(error);
+      }
+    }
+
+    function downloadQRCode() {
+      const qrCanvas = qrContainer.querySelector("canvas");
+      const qrImage = qrContainer.querySelector("img");
+      if (!generated || (!qrCanvas && !qrImage)) {
+        status.textContent = "Génère d'abord un QR Code.";
+        return;
+      }
+
+      const outputSize = Number(outputSizeInput.value);
+      const output = document.createElement("canvas");
+      output.width = outputSize;
+      output.height = outputSize;
+      const context = output.getContext("2d");
+
+      const finish = base => {
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, outputSize, outputSize);
+        context.drawImage(base, 0, 0, outputSize, outputSize);
+
+        if (logoImage) {
+          const logoBox = outputSize * Number(logoSizeInput.value) / 100;
+          const x = (outputSize - logoBox) / 2;
+          const y = (outputSize - logoBox) / 2;
+          const padding = Math.max(5, outputSize * 0.012);
+
+          context.fillStyle = "#ffffff";
+          context.fillRect(x - padding, y - padding, logoBox + padding * 2, logoBox + padding * 2);
+
+          const ratio = Math.min(logoBox / logoImage.width, logoBox / logoImage.height);
+          const width = logoImage.width * ratio;
+          const height = logoImage.height * ratio;
+          context.drawImage(logoImage, x + (logoBox - width) / 2, y + (logoBox - height) / 2, width, height);
+        }
+
+        output.toBlob(blob => {
+          if (!blob) {
+            status.textContent = "Le téléchargement n'a pas fonctionné. Réessaie.";
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "mon-qr-code.png";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, "image/png");
+      };
+
+      if (qrCanvas) {
+        finish(qrCanvas);
+      } else {
+        const base = new Image();
+        base.onload = () => finish(base);
+        base.onerror = () => { status.textContent = "Impossible de préparer le QR Code pour le téléchargement."; };
+        base.src = qrImage.src;
+      }
+    }
+
+    logoInput.addEventListener("change", () => {
+      const file = logoInput.files && logoInput.files[0];
+      if (!file) return;
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+        status.textContent = "Choisis une image PNG, JPG ou WebP.";
+        logoInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = event => {
+        const image = new Image();
+        image.onload = () => {
+          logoImage = image;
+          logoPreview.src = event.target.result;
+          logoPreview.style.display = "block";
+          removeLogoButton.disabled = false;
+          updateLogoPreviewSize();
+          status.textContent = "Image ajoutée au centre du QR Code.";
+        };
+        image.onerror = () => { status.textContent = "Cette image n'a pas pu être ouverte."; };
+        image.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeLogoButton.addEventListener("click", () => {
+      logoImage = null;
+      logoInput.value = "";
+      logoPreview.removeAttribute("src");
+      logoPreview.style.display = "none";
+      removeLogoButton.disabled = true;
+      status.textContent = "Image retirée.";
+    });
+
+    logoSizeInput.addEventListener("input", updateLogoPreviewSize);
+    generateButton.addEventListener("click", generateQRCode);
+    downloadButton.addEventListener("click", downloadQRCode);
+
+    updateLogoPreviewSize();
+  </script>
 </body>
-</html>l
+</html>
